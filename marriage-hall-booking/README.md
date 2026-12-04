@@ -144,25 +144,28 @@ Create a folder named `screenshots/` in your GitHub repository and add screensho
 
 ### Home Page
 
-![Home Page](screenshots/home-page.png)
+![Home Page](Home%20Page.png)
 
 ### Booking Management
 
-![Booking Management](screenshots/booking-management.png)
+![Booking Management](Booking%20Management.png)
+
+
+
 
 ### Booking Reports
 
-![Booking Reports](screenshots/booking-reports.png)
-
+![Booking Reports](Booking%20Reports.png)
 ### Booking Reports Results
 
-![Booking Reports Results](screenshots/booking-reports-results.png)
+![Booking Reports Results](Booking%20Reports%20Results.png)
+
 
 ## Author Details
 
 **Name:** Soujanya Suresh Harikantra
 
-**USN / Roll Number:** Add your USN here
+**USN / Roll Number:** 4AL24CS196
 
 **Course:** B.E. Computer Science and Engineering
 
