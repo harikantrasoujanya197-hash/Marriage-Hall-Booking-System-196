@@ -144,21 +144,21 @@ Create a folder named `screenshots/` in your GitHub repository and add screensho
 
 ### Home Page
 
-![Home Page](Home%20Page.png)
+![Home Page](./Home%20Page.png)
 
 ### Booking Management
 
-![Booking Management](Booking%20Management.png)
+![Booking Management](./Booking%20Management.png)
 
 
 
 
 ### Booking Reports
 
-![Booking Reports](Booking%20Reports.png)
+![Booking Reports](./Booking%20Reports.png)
 ### Booking Reports Results
 
-![Booking Reports Results](Booking%20Reports%20Results.png)
+![Booking Reports Results](./Booking%20Reports%20Results.png)
 
 
 ## Author Details
