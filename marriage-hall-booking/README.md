@@ -138,27 +138,21 @@ mvn spring-boot:run
 | Reports and Filters | Filter bookings by date range, capacity, and status. |
 | CSV Export | Export the currently displayed booking table. |
 
+
+
 ## Screenshots
 
-Create a folder named `screenshots/` in your GitHub repository and add screenshots of your actual application.
-
 ### Home Page
-
-![Home Page](./Home%20Page.png)
+![Home Page](../Home%20Page.png)
 
 ### Booking Management
-
-![Booking Management](./Booking%20Management.png)
-
-
-
+![Booking Management](../Booking%20Management.png)
 
 ### Booking Reports
+![Booking Reports](../Booking%20Reports.png)
 
-![Booking Reports](./Booking%20Reports.png)
 ### Booking Reports Results
-
-![Booking Reports Results](./Booking%20Reports%20Results.png)
+![Booking Reports Results](../Booking%20Reports%20Results.png)
 
 
 ## Author Details
