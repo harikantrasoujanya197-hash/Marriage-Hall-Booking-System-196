@@ -9,7 +9,9 @@ public class HallBookingDTO {
   @NotNull @FutureOrPresent private LocalDate eventDate;
   @NotNull @Min(51) private Integer hallCapacity;
   @NotNull @DecimalMin(value="0.01") private BigDecimal rentAmount;
-  @NotBlank @Pattern(regexp="(?i)CONFIRMED|PENDING|CANCELLED") private String bookingStatus;
+  @NotBlank
+@Pattern(regexp="(?i)^(CONFIRMED|PENDING|CANCELLED)$")
+private String bookingStatus;
   public Integer getBookingId(){return bookingId;} public void setBookingId(Integer v){bookingId=v;}
   public String getCustomerName(){return customerName;} public void setCustomerName(String v){customerName=v;}
   public String getHallName(){return hallName;} public void setHallName(String v){hallName=v;}

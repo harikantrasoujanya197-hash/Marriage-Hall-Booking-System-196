@@ -1,0 +1,268 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Reports</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 24px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b70;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000012;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .summary-box {
+            background: #e8eef7;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .summary-box h2 {
+            color: #173b70;
+            font-size: 28px;
+            margin: 8px 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        button, .back-link {
+            display: inline-block;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            background: #173b70;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 12px 8px 0 0;
+        }
+
+        .secondary {
+            background: #687386;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #e8eef7;
+        }
+
+        #message {
+            color: #c0392b;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 12px;
+            }
+        }
+
+        @media print {
+            button, .back-link, .filter-card {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .card {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <a href="index.html" class="back-link">← Home</a>
+
+    <h1>Booking Reports</h1>
+
+    <section class="card">
+        <h2>Booking Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <p>Total Bookings</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="summary-box">
+                <p>Confirmed Bookings</p>
+                <h2 id="confirmedCount">0</h2>
+            </div>
+
+            <div class="summary-box">
+                <p>Pending Bookings</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card filter-card">
+
+        <h2>Filter Reports</h2>
+
+        <form id="reportForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="filterStatus">Booking Status</label>
+                    <select id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="CONFIRMED">Confirmed</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filterCapacity">Minimum Capacity</label>
+                    <input type="number" id="filterCapacity"
+                           min="0" placeholder="Enter capacity">
+                </div>
+
+                <div>
+                    <label for="filterStart">From Date</label>
+                    <input type="date" id="filterStart">
+                </div>
+
+                <div>
+                    <label for="filterEnd">To Date</label>
+                    <input type="date" id="filterEnd">
+                </div>
+
+            </div>
+
+            <button type="submit">Apply Filter</button>
+            <button type="button" class="secondary"
+                    id="resetButton">Reset</button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+    </section>
+
+    <section class="card">
+
+        <h2>All Booking Records</h2>
+
+        <button type="button" id="refreshButton">
+            Refresh Bookings
+        </button>
+
+        <button type="button" id="printButton">
+            Print Report
+        </button>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Hall</th>
+                        <th>Event Date</th>
+                        <th>Capacity</th>
+                        <th>Rent (₹)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingRows">
+                    <tr>
+                        <td colspan="7">Loading bookings...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/js/reports.js"></script>
+
+</body>
+</html>
+```
