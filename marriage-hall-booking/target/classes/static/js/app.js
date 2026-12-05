@@ -2,6 +2,9 @@ const API = '/api/v1/hall-bookings';
 let currentRows = [];
 const $ = (id) => document.getElementById(id);
 const form = $('bookingForm');
+$('customerName').addEventListener('input', function () {
+    this.value = this.value.replace(/[^a-zA-Z]/g, '');
+});
 const toast = new bootstrap.Toast($('toast'), {delay: 3500});
 function notify(message, error=false){ $('toastMessage').textContent=message; $('toast').classList.toggle('text-bg-danger',error); $('toast').classList.toggle('text-bg-primary',!error); toast.show(); }
 function todayIso(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -9,7 +12,7 @@ $('eventDate').min=todayIso();
 async function api(url, options={}){ const res=await fetch(url,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options}); if(!res.ok){let message=`Request failed (${res.status})`;try{const data=await res.json();message=data.error||message;}catch{} throw new Error(message);} if(res.status===204)return null; return res.json(); }
 function statusBadge(status){const cls=status==='CONFIRMED'?'success':status==='PENDING'?'warning':'secondary';return `<span class="badge text-bg-${cls} badge-status">${status}</span>`;}
 function render(rows){currentRows=rows; if(!rows.length){$('bookingTable').innerHTML='<tr><td colspan="8" class="text-center text-muted py-4">No booking records found.</td></tr>';return;}
- $('bookingTable').innerHTML=rows.map(r=>`<tr><td>${r.bookingId}</td><td>${escapeHtml(r.customerName)}</td><td>${escapeHtml(r.hallName)}</td><td>${r.eventDate}</td><td>${r.hallCapacity}</td><td>₹${Number(r.rentAmount).toLocaleString('en-IN',{minimumFractionDigits:2})}</td><td>${statusBadge(r.bookingStatus)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="editBooking(${r.bookingId})">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteBooking(${r.bookingId})">Delete</button></td></tr>`).join('');
+ $('bookingTable').innerHTML=rows.map((r,index)=>`<tr><td>${index+1}</td><td>${escapeHtml(r.customerName)}</td><td>${escapeHtml(r.hallName)}</td><td>${r.eventDate}</td><td>${r.hallCapacity}</td><td>₹${Number(r.rentAmount).toLocaleString('en-IN',{minimumFractionDigits:2})}</td><td>${statusBadge(r.bookingStatus)}</td><td class="text-nowrap"><button class="btn btn-sm btn-outline-primary me-1" onclick="editBooking(${r.bookingId})">Edit</button><button class="btn btn-sm btn-outline-danger" onclick="deleteBooking(${r.bookingId})">Delete</button></td></tr>`).join('');
  $('totalCount').textContent=rows.length; $('confirmedCount').textContent=rows.filter(r=>r.bookingStatus==='CONFIRMED').length; $('pendingCount').textContent=rows.filter(r=>r.bookingStatus==='PENDING').length; }
 function escapeHtml(value){return String(value??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
 async function loadAll(){try{render(await api(API));}catch(e){notify(e.message,true);$('bookingTable').innerHTML='<tr><td colspan="8" class="text-center text-danger">Could not load records. Check MySQL and backend startup.</td></tr>';}}

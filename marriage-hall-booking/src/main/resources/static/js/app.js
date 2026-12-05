@@ -9,6 +9,18 @@ const toast = new bootstrap.Toast($('toast'), {delay: 3500});
 function notify(message, error=false){ $('toastMessage').textContent=message; $('toast').classList.toggle('text-bg-danger',error); $('toast').classList.toggle('text-bg-primary',!error); toast.show(); }
 function todayIso(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 $('eventDate').min=todayIso();
+const customerName = $('customerName');
+
+customerName.addEventListener('input', function () {
+    this.value = this.value
+        .replace(/[^a-zA-Z ]/g, '')
+        .replace(/\s+/g, ' ')
+        .replace(/^\s+/, '');
+});
+
+customerName.addEventListener('blur', function () {
+    this.value = this.value.trim();
+});
 async function api(url, options={}){ const res=await fetch(url,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options}); if(!res.ok){let message=`Request failed (${res.status})`;try{const data=await res.json();message=data.error||message;}catch{} throw new Error(message);} if(res.status===204)return null; return res.json(); }
 function statusBadge(status){const cls=status==='CONFIRMED'?'success':status==='PENDING'?'warning':'secondary';return `<span class="badge text-bg-${cls} badge-status">${status}</span>`;}
 function render(rows){currentRows=rows; if(!rows.length){$('bookingTable').innerHTML='<tr><td colspan="8" class="text-center text-muted py-4">No booking records found.</td></tr>';return;}
